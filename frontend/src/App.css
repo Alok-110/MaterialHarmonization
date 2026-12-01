@@ -1,0 +1,105 @@
+.portal-sidebar {
+  width: 252px;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-hairline);
+  z-index: 40;
+}
+
+.portal-main {
+  width: min(100%, 1680px);
+  margin: 0 auto;
+  padding: 30px clamp(18px, 3vw, 44px) 48px;
+}
+
+.portal-header {
+  min-height: 76px;
+  padding: 14px clamp(18px, 3vw, 44px);
+  background: color-mix(in oklab, var(--color-canvas) 94%, white);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.dashboard-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.dashboard-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline-subtle);
+  border-radius: 4px;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 16px;
+}
+
+.mobile-nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .portal-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(310px, calc(100vw - 48px));
+    min-height: 100dvh;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: 14px 0 34px rgb(40 28 20 / 12%);
+  }
+
+  .portal-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-nav-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgb(34 27 22 / 34%);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .portal-main {
+    padding: 22px 16px 36px;
+  }
+
+  .portal-header {
+    min-height: 68px;
+    padding: 10px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

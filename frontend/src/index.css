@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+:root {
+  /* Editorial display type paired with a quiet, highly legible interface face. */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Paper, ink and oxblood form the core institutional palette. */
+  --color-canvas: oklch(0.965 0.012 87);
+  --color-surface: oklch(0.992 0.006 87);
+  --color-surface-muted: oklch(0.944 0.014 87);
+  --color-surface-hover: oklch(0.925 0.018 87);
+
+  --color-ink: oklch(0.22 0.018 30);
+  --color-ink-secondary: oklch(0.39 0.018 35);
+  --color-ink-muted: oklch(0.52 0.016 42);
+  --color-ink-inverse: oklch(0.985 0.006 87);
+
+  --color-hairline: oklch(0.86 0.015 75);
+  --color-hairline-strong: oklch(0.76 0.018 62);
+  --color-hairline-subtle: oklch(0.91 0.012 82);
+
+  --color-accent: oklch(0.43 0.14 26);
+  --color-accent-hover: oklch(0.35 0.13 26);
+  --color-accent-soft: oklch(0.94 0.035 25);
+  --color-accent-border: oklch(0.79 0.075 27);
+
+  /* Semantic Status Tokens */
+  --color-success: oklch(0.555 0.145 152);
+  --color-success-soft: oklch(0.952 0.032 152);
+  --color-success-border: oklch(0.84 0.085 152);
+
+  --color-warning: oklch(0.68 0.155 72);
+  --color-warning-soft: oklch(0.962 0.038 75);
+  --color-warning-border: oklch(0.86 0.095 75);
+
+  --color-danger: oklch(0.555 0.195 25);
+  --color-danger-soft: oklch(0.955 0.03 25);
+  --color-danger-border: oklch(0.85 0.085 25);
+
+  --hatch-track-bg: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-muted),
+    var(--color-surface-muted) 4px,
+    var(--color-hairline) 4px,
+    var(--color-hairline) 5px
+  );
+
+  font-family: var(--font-sans);
+  color-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@theme {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-hover: var(--color-surface-hover);
+
+  --color-ink: var(--color-ink);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-inverse: var(--color-ink-inverse);
+
+  --color-hairline: var(--color-hairline);
+  --color-hairline-strong: var(--color-hairline-strong);
+  --color-hairline-subtle: var(--color-hairline-subtle);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-border: var(--color-accent-border);
+
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-border: var(--color-success-border);
+
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-border: var(--color-warning-border);
+
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-border: var(--color-danger-border);
+
+  --animate-fadeIn: fadeIn 0.14s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hatch-track {
+  background-image: var(--hatch-track-bg);
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Bring the existing Tailwind-built pages into the shared paper-and-ink system. */
+.bg-white {
+  background-color: var(--color-surface);
+}
+
+.bg-slate-50 {
+  background-color: var(--color-surface-muted);
+}
+
+.bg-slate-100,
+.hover\:bg-slate-100:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.text-slate-900,
+.text-slate-800 {
+  color: var(--color-ink);
+}
+
+.text-slate-700,
+.text-slate-600 {
+  color: var(--color-ink-secondary);
+}
+
+.text-slate-500,
+.text-slate-400 {
+  color: var(--color-ink-muted);
+}
+
+.border-slate-100,
+.border-slate-200 {
+  border-color: var(--color-hairline-subtle);
+}
+
+.border-slate-300 {
+  border-color: var(--color-hairline);
+}
+
+.bg-blue-50,
+.bg-blue-100 {
+  background-color: var(--color-accent-soft);
+}
+
+.text-blue-900,
+.text-blue-800,
+.text-blue-700,
+.text-blue-600 {
+  color: var(--color-accent);
+}
+
+/* Primary action buttons → oxblood accent */
+.bg-blue-600 {
+  background-color: var(--color-accent);
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-500:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.border-blue-200,
+.border-blue-300 {
+  border-color: var(--color-accent-border);
+}
+
+/* Text accents → oxblood */
+.text-blue-900,
+.text-blue-800,
+.text-blue-700,
+.text-blue-600,
+.hover\:text-blue-900:hover,
+.hover\:text-blue-800:hover,
+.hover\:text-blue-600:hover {
+  color: var(--color-accent);
+}
+
+/* Dark secondary buttons → ink */
+.bg-slate-800,
+.bg-slate-900,
+.hover\:bg-slate-900:hover {
+  background-color: var(--color-ink);
+}
+
+.bg-slate-700 {
+  background-color: var(--color-ink-secondary);
+}
+
+.border-slate-800,
+.border-slate-900 {
+  border-color: var(--color-hairline-strong);
+}
+
+/* Colored text accents used in dark panels and callouts */
+.text-emerald-400 {
+  color: var(--color-success);
+}
+
+.text-blue-400 {
+  color: var(--color-accent);
+}
+
+.text-indigo-400 {
+  color: var(--color-accent);
+}
+
+.text-amber-400 {
+  color: var(--color-warning);
+}
+
+/* Success / emerald token alignment */
+.bg-emerald-50,
+.bg-emerald-100\/70,
+.bg-emerald-100 {
+  background-color: var(--color-success-soft);
+}
+
+.text-emerald-600,
+.text-emerald-700,
+.text-emerald-800 {
+  color: var(--color-success);
+}
+
+.border-emerald-200,
+.border-emerald-300 {
+  border-color: var(--color-success-border);
+}
+
+.bg-emerald-600 {
+  background-color: var(--color-success);
+}
+
+.hover\:bg-emerald-700:hover,
+.hover\:bg-emerald-500:hover {
+  background-color: var(--color-success);
+  filter: brightness(0.92);
+}
+
+/* Danger / rose token alignment */
+.bg-rose-50,
+.bg-rose-100 {
+  background-color: var(--color-danger-soft);
+}
+
+.text-rose-500,
+.text-rose-600,
+.text-rose-700,
+.text-rose-800 {
+  color: var(--color-danger);
+}
+
+.border-rose-200,
+.border-rose-300 {
+  border-color: var(--color-danger-border);
+}
+
+/* Warning / amber token alignment */
+.bg-amber-50,
+.bg-amber-100 {
+  background-color: var(--color-warning-soft);
+}
+
+.text-amber-600,
+.text-amber-700,
+.text-amber-800 {
+  color: var(--color-warning);
+}
+
+.bg-amber-600 {
+  background-color: var(--color-warning);
+}
+
+/* Indigo (used on matching page) → accent to keep palette tight */
+.bg-indigo-50,
+.bg-indigo-100 {
+  background-color: var(--color-accent-soft);
+}
+
+.text-indigo-400,
+.text-indigo-600,
+.text-indigo-700,
+.text-indigo-900 {
+  color: var(--color-accent);
+}
+
+.border-indigo-200 {
+  border-color: var(--color-accent-border);
+}
+
+/* Sky (used on landing) → accent-soft text */
+.text-sky-300,
+.text-sky-400 {
+  color: var(--color-accent);
+}
+
+.bg-sky-600\/20,
+.border-sky-500\/30 {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+
+/* Form controls */
+input,
+select,
+textarea {
+  color: var(--color-ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-ink-muted);
+}
+
+/* Tables */
+table thead {
+  background-color: var(--color-surface-muted);
+}
+
+/* Range input accent */
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+/* Clean hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-hairline-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
